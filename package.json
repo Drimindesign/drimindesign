@@ -4,10 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-team-art.mjs",
     "build": "next build",
-    "prepare:team-art": "node scripts/prepare-team-art.mjs",
-    "prepare:studio": "node scripts/prepare-studio-environment.mjs",
     "start": "next start",
     "lint": "eslint",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

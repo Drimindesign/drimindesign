@@ -21,7 +21,10 @@
   // straight from Cloudflare's edge as static assets.
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Serve static .html files at their exact address (Search Console's verification file must
+    // not redirect). Site pages come from Next.js, not from static .html assets.
+    "html_handling": "none"
   },
   "services": [
     {

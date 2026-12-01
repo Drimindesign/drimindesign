@@ -79,6 +79,24 @@
     .facts {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+
+    /* The link is a fifth fact: keep all five on one row instead of orphaning it. */
+    .facts.withLink {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   /* Credits sit under the facts as one block: a single rule below both. */

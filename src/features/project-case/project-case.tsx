@@ -54,7 +54,7 @@ export function ProjectCase({ project }: { project: Project }): React.ReactEleme
       </section>
 
       <div data-surface="light" className={styles.body}>
-        <dl className={styles.facts}>
+        <dl className={detail.link ? `${styles.facts} ${styles.withLink}` : styles.facts}>
           <div>
             <dt>Client</dt>
             <dd>{detail.client}</dd>
@@ -71,6 +71,17 @@ export function ProjectCase({ project }: { project: Project }): React.ReactEleme
             <dt>Discipline</dt>
             <dd>{project.disciplines.join(" · ")}</dd>
           </div>
+          {detail.link && (
+            <div>
+              <dt>{detail.link.label}</dt>
+              <dd>
+                <a href={detail.link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  {detail.link.text} <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+          )}
         </dl>
         {detail.credits && (
           <dl className={`${styles.facts} ${styles.credits}`} aria-label="Credits">

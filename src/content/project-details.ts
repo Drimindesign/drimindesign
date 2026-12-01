@@ -33,9 +33,20 @@ export interface Credit {
   name: string;
 }
 
+/** Where the finished work can be seen: a live site, a store listing or a Figma prototype. */
+export interface ProjectLink {
+  /** Shown as the fact's label, e.g. "Website" or "Google Play". */
+  label: string;
+  /** The link's visible text. */
+  text: string;
+  href: string;
+}
+
 export interface ProjectDetail {
   client: string;
   credits?: readonly Credit[];
+  /** Public work only: internal admin dashboards never get a link. */
+  link?: ProjectLink;
   year: string;
   services: readonly string[];
   /** One or two sentences, set large under the hero. */
@@ -118,6 +129,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   "breeze-and-grains": {
     client: "Breeze and Grains",
+    link: { label: "Website", text: "breezeandgrains.com", href: "https://www.breezeandgrains.com" },
     year: "2024",
     services: ["Brand identity", "Signage", "Wayfinding"],
     intro: "Taking a brand off the page and onto the building: an illuminated sign that welcomes guests long after sunset.",
@@ -318,6 +330,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   tulsi: {
     client: "Tulsi",
+    link: { label: "Website", text: "tulsigrocery.be", href: "https://www.tulsigrocery.be" },
     year: "2025",
     services: ["Web design", "E-commerce", "Admin dashboard"],
     intro: "An online grocery store that makes fresh feel fast: quick search for shoppers, a clear dashboard for the people who stock the shelves.",

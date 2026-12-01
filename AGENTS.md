@@ -80,10 +80,11 @@ src/
 ├─ features/                         # One folder per product feature / section
 │  ├─ intro-reveal/                  # Page scale-up intro
 │  ├─ hero/                          # Wordmark, falling-words, stats, CTA
-│  ├─ project-cylinder/              # R3F scene, roll-in, scroll rotation, room lift
+│  ├─ project-ribbon/                # Scroll-driven paper ribbon (raw WebGL2) + instant DOM row
 │  ├─ tissue-transition/             # Pinch/peel shader + transition controller
 │  ├─ story-tree/                    # Roots → tree SVG, generated data
-│  ├─ about-team/
+│  ├─ team-book/                     # Scroll-turned landscape hardcover (CSS 3D + page-fold rig)
+│  ├─ how-we-work/                   # Shared-file board with four cursors + ElevenLabs voiceover
 │  ├─ inquiry/                       # Creative form + server action
 │  └─ appointment/                   # Booking flow + server action
 │     ├─ components/
@@ -159,7 +160,7 @@ The docs for this exact version live in `node_modules/next/dist/docs/`. Read the
 - `/projects/[slug]` uses `generateStaticParams` for every project.
 - Do not export `runtime` from any route (unsupported with Cache Components).
 
-### 3.3 Navigation & preserved state (critical for the cylinder)
+### 3.3 Navigation & preserved state (critical for the tissue pull)
 - With Cache Components, Next.js keeps up to 3 visited routes alive inside React `<Activity>` (hidden with `display: none`) instead of unmounting them. Going Home → Project → back restores Home **with its DOM and state intact**. The tissue-close animation depends on this.
 - Consequences every animated component must handle:
   - When hidden, **pause** render loops, Lenis, ScrollTriggers and timers (use a `useLayoutEffect` cleanup and/or a visibility hook in `lib/motion`). A hidden WebGL canvas must not keep rendering.
@@ -169,7 +170,7 @@ The docs for this exact version live in `node_modules/next/dist/docs/`. Read the
 
 ### 3.4 Route transitions
 - The tissue-pull transition is orchestrated by a **TransitionLayer** mounted once in the root layout (a fixed, pointer-events-none canvas above the page):
-  1. On panel click, the cylinder reports the panel's screen-space quad + texture to the transition controller (a small store, e.g. `zustand` or React context with refs; no re-renders per frame).
+  1. On card click, the ribbon reports the card's curved screen-space edges + image to the transition controller (a small store, e.g. `zustand` or React context with refs; no re-renders per frame).
   2. TransitionLayer plays the pinch/peel and calls `router.push('/projects/[slug]')` at the mid-point (route already prefetched).
   3. The project page renders its hero image in the exact final rect; TransitionLayer fades out and releases its resources.
   4. Close (button or browser back) runs the reverse with the stored origin quad.
@@ -214,8 +215,10 @@ Ring artwork uses the existing native 1400 px images on high/medium tiers and on
 - **Wordmark letters:** split **on the server** (spans in the SSR HTML) so the intro can animate them before hydration; the `<h1>` carries an `sr-only` full name and the letter spans are `aria-hidden`. The bend (`BendableLetters` + `useWordmarkBend`) writes only `--bend` and the independent `scale` property per letter, so it composes with the intro's `transform`; its strips draw the glyph with CSS `content: var(--char)` so the word is never duplicated in DOM text, and they only render after the intro on motion-allowed devices. Respect `pointer: coarse` (tap/drag variant).
 - **Liquid glass:** use the `liquid-glass` utility; never hand-roll glass. Refraction and pointer light come from `LiquidGlassEnhancer` (mounted once in the root layout). Don't put glass inside an ancestor with animated `opacity` (it becomes the backdrop root and the glass loses the page behind it); put intro classes on the glass element itself.
 - **Falling words:** render the sentence as HTML. On the first interaction, `await import('matter-js')`, measure the word rects, and hand bodies to the engine; render bodies by writing `transform` to the word spans (no canvas). Stop the engine when all bodies sleep.
-- **Ring (project cylinder):** one `<Canvas>` (`frameloop="demand"`), mounted only when the section is within ~1 viewport (`IntersectionObserver` + `next/dynamic` with `ssr: false`). Scroll is mapped to targets in a mutable store (`store.ts`, never React state per frame); camera and ring follow through critically damped springs and invalidate only while moving. Scroll smoothing and snapping come from the site-wide Lenis instance (`lib/motion/smooth-scroll.ts`, `components/layout/smooth-scroll.tsx`; loaded after the intro); never use CSS scroll-snap alongside it. Mark scrollable overlays with `data-lenis-prevent`. Grounding is physical (light spill + reflection), never a painted shadow decal. Project names also exist as real text (SEO + screen readers).
+- **Ribbon (work section):** raw WebGL2, no 3D library, created only when the section is within ~1 viewport (`IntersectionObserver` + a dynamically imported `ribbon-renderer.ts`). Scroll alone drives it, never a timer: section progress maps to the ribbon's position and the curve's phase, and it draws only when progress or the hover bulge changes (no idle loop, nothing allocated per frame). The server-rendered row of cards is the first paint and the fallback (no WebGL2, context loss), following the same scroll mapping; reduced motion gets a static grid. Project names also exist as real text (SEO + screen readers).
 - **Tissue transition:** custom `ShaderMaterial` on a subdivided plane. Uniforms: `uPinch` (vec2, UV of pinch point), `uProgress`, `uTime`, `uWrinkle`, `uTexture`. Deformation in the vertex shader; spring-damped progress on the CPU. All tunables exposed as constants for design review.
+- **Team book (section 4):** server-rendered pages (real text and images) that read as a flat run without JavaScript or with reduced motion. With scripts and motion, CSS lays out a pinned landscape hardcover (sizes are pure CSS, so first paint is right) and `book-controller.ts` (dynamically imported near the section) only writes transforms, opacity and clip-paths from scroll. The hardcover swings as one board; paper pages lie flat at rest, and the turning page is drawn by a fold rig (`fold.ts`: the corner travels on an arc that never stretches the paper, the flap is the page's back reflected across the fold line). Soft Lenis snap rests on each spread; nothing runs while the page is still.
+- **How we work (section 5):** every board state is a pure function of one time value (`board-controller.ts`), so the ElevenLabs voiceover can drive it while it plays and the board's own clock loops it otherwise. The audio (`public/audio/how-we-work.mp3`, ~250 KB) loads only on play and pauses when the section leaves the viewport. Voice lines live in `src/content/process.ts`; re-run `node --env-file=.env.local scripts/generate-process-voice.mjs` after changing them so the audio and `voice.generated.ts` marks match.
 - **Story tree:** geometry is generated **at build time** by `scripts/generate-tree.ts` (seeded space-colonisation → tapered branch outlines → SVG path data) into `src/features/story-tree/data/tree.generated.ts`. Never generate at runtime. At runtime each branch only maps scroll progress to its own growth progress. Budget ≤ 1500 animated nodes.
 
 ---
@@ -241,7 +244,7 @@ Ring artwork uses the existing native 1400 px images on high/medium tiers and on
 2. **Hydrate small.** Only the hero's interactive leaves hydrate immediately.
 3. **Defer the heavy stuff.** three.js, physics, tree data and GSAP plugins not needed for the hero load via dynamic `import()` when their section approaches the viewport or on first interaction, and never before the `load` event + idle (`requestIdleCallback` with timeout).
    Fetch a section's code early with `warmUp()` (`lib/motion/warm-up.ts`: after the intro, when idle) and wrap lazy imports in `retryImport()` (`lib/utils/retry-import.ts`); mounting stays tied to proximity.
-4. **Prefetch intelligently.** Project routes are prefetched when the cylinder section mounts (static shells only, per `partialPrefetching`).
+4. **Prefetch intelligently.** The ribbon prefetches its centred project and the next one at idle (static shells only, per `partialPrefetching`).
 
 ### 5.3 Assets
 - **Images:** always `next/image` with explicit `sizes`. Use `preload` (not the deprecated `priority`) or `fetchPriority="high"` **only** for the single LCP image, if any. AVIF/WebP. No image larger than its largest rendered size × DPR cap.

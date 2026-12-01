@@ -181,7 +181,7 @@ Sizes interpolate between 360 px and 1920 px viewports.
 | 768–1023 px | 8 | 20 px |
 | ≥ 1024 px | 12 | 24 px (32 px ≥ 1920) |
 
-- `--container-max: 1760px`. Content sits inside the container; **hero, cylinder and tree are full-bleed**.
+- `--container-max: 1760px`. Content sits inside the container; **hero, ribbon, tree and team book are full-bleed**.
 - Full-height sections use `min-height: 100svh` (never `100vh`).
 - Fixed UI respects `env(safe-area-inset-*)`.
 
@@ -316,14 +316,13 @@ Motion constants live in `src/lib/motion/tokens.ts` and mirror this table. CSS u
 | **Wordmark bend** | Cursor near the wordmark (mouse) / horizontal finger drag (touch) | Each letter is a rubber stalk anchored at its baseline: it **curves** (12 strips on a quadratic curve, not a skew) toward a nearby cursor, peaking about half a radius away (radius 1.3 letter widths, max top travel 0.16 em), and is whipped by the cursor's horizontal speed; nearest letter stretches up to 3.5 %. `spring-letter`. Armed on pointer intent after the intro, at idle. Tunables: `lib/motion/tokens.ts` → `wordmarkBend` | Disabled |
 | **Falling words** | Click/tap a loose word (dashed underline; solid + wobble on hover) | Three sentences rotate every 6.5 s (progress bars; pause on hover/focus, while words are down, or off-screen; a bar click stops rotation). Only loose words fall: matter-js (lazy), gravity 1.2, restitution 0.35, friction 0.6, landing on the stats row's top edge; the staying words FLIP into the gaps (650 ms `ease-out-expo`) to form the second sentence. "Let it fall" / "Put them back" button for keyboard and screen readers. Once per session a teaser drops the first loose word and returns it. Tunables: `lib/motion/tokens.ts` → `fallingWords` | No physics: word disappears, gaps close instantly; no auto-rotation |
 | **Stats count-up** | Enters viewport (once) | 1200 ms, `power2.out`, tabular numbers | Final number |
-| **Ring descent** | Section 2 scrolling in (scrubbed) | Camera arcs from a high diagonal (46° up, 16° off-axis, ring small and seen from above) down and in to eye level, square to the front panel. Spherical interpolation behind a critically damped spring (no overshoot); the ring glides its last third of a panel into place as the camera lands. The image is offset so the ring stays centred in the revealed strip. Tunables: `lib/motion/tokens.ts` → `cylinder` | Starts landed |
-| **Ring rotation** | Scroll (pinned, scrubbed) | One project per `75svh`, linear; the ring turns right-to-left so the next project slides in from the right. Lenis smooths the input; Lenis Snap softly settles on the landing and on each project (proximity, 1.15 s ease-out-quart). Subtle pointer parallax (±2.2° yaw, ±1.1° pitch) once landed | Instant, no parallax |
-| **Room lift** | Scroll after last panel (scrubbed) | Room group `translateY 0 → -110 %`, `rotateX 0 → -18°`, floor reflection fades; soil layer revealed beneath; `ease-in-out` on scrub | Crossfade to next section |
+| **Ribbon glide** | Scroll through section 2 (pinned, scrubbed; no autoplay) | One strip of white paper with the projects printed edge to edge (7:5 cards, hairline gaps, 2 px paper margin) bends in an S-curve and slides right to left as you scroll down, back as you scroll up. The curve's phase travels with the scroll, so the bends move along the paper. Satin lighting: a tight glint on bends facing the light, shade on the turned-away side, a soft floor shadow. Hover (mouse): the paper bulges toward you under the card (ease rate 6/s). Click/tap: the tissue pull starts from the card's curved edges. Tunables: `lib/motion/tokens.ts` → `ribbon` | A flat wrapped grid of the cards, no pinning |
 | **Tissue pull (open)** | Click a panel | Pinch at the panel's top-right corner: only the corner lifts off (0–32 %), drawn up and toward the eye with a soft shadow under it while the rest still lies flat; then the sheet is drawn out and spreads to the viewport, corner first, far corner last, creasing in flight (22–100 %); 1500 ms, timed (`tissue.openMs`), each stage smootherstep-eased in the shader | Crossfade 300 ms |
 | **Tissue tuck (close)** | Close / back | Reverse: the far corner lands first, the pinched corner last, then lies down; 1300 ms (`tissue.closeMs`) | Crossfade 300 ms |
 | **Story tree** | Scroll (pinned, `450svh`, eased follow) | On plain white: a seed pops in, shallow roots spread and fade, then the tree grows bottom to top in six tiers (one per milestone): one branch at a time (each limb's part of the tier grows from where it enters out to its tips, lowest first; the next starts once it's mostly grown), each branch thickening as it matures, leaves (dense along the thin wood, clustered at the tips) opening right behind it. After each tier a short pause: the milestone lands (tremor up the tree, label shudder, a light haptic tap on phones) and Lenis softly snaps the scroll there. A breeze with slow gusts moves it throughout (thin, high twigs most); a faint warm shimmer drifts from growing tips. Triangle crown with a central leader; "Today" at the peak. Data: `scripts/generate-tree.ts` → `tree.generated.ts`; tunables: `lib/motion/tokens.ts` → `storyTree` | Fully grown tree, all milestones shown, no motion |
 | **Ring exit** | Scroll over the section's last screen | The whole room lifts up off the page like a raised panel (the story section is tucked a screen up underneath it, `z-index` below), casting a soft warm shadow on the white page it uncovers; the 3D scene rises 8 % faster than the page for depth. No fades | Same, without the parallax |
-| **Lanyard ID cards** | Section enters (35 % in view), drag, tap, cursor brush | Team passes hang from a steel rail on folded orange straps (verlet rope, heavy card at the end). They drop in one after another (140 ms apart), falling past the rail and swinging into place with their print always facing the viewer. Drag to swing (fling keeps its speed), tap to flip to the bio on the back (damped twist spring), brush past with the cursor to nudge. Print is emissive (true colours, `PRINT_GLOW`), the key light adds shading and one tight clear-coat glint; soft shadows on the white wall behind. Two interleaved rows below 1024 px. Code: `features/about-team/`; tunables: `lib/motion/tokens.ts` → `lanyard` | HTML ID cards (same print), no motion |
+| **Team book** | Scroll through section 4 (pinned, scrubbed) | The closed hardcover squares up as the section arrives, the cover swings open as one stiff board, then each step of scroll turns one page with a corner fold: the corner lifts on an arc, a crease forms, the page's printed back folds over and the next page appears in shadow. Soft snap rests on each spread. Pointer near the outer corner peels it slightly. Tunables: `lib/motion/tokens.ts` → `teamBook` | Flat run of pages, no pinning |
+| **How we work** | Section in view; voiceover toggle | Four cursors build a page in one shared file: sketch (pen), design (blocks snap with guides), build (code types, the page comes alive), test (a bug is chased and squashed). Loops on its own clock; while the voiceover plays the board follows its timings. Step buttons jump to a step | Finished page, no movement |
 | **Mobile menu** | Menu button | A white frosted half-sheet (88 % white glass, blur 28 px) unfolds from the button (`scale 0.94 → 1`, items settle 40 ms apart) while the page presses back into a rounded card over ink (`scale 0.92`, 28 px corners) under a 12 % white frost (blur 6 px) | Fade only, no squeeze |
 | **Inquiry sent** | Submit succeeds | The note settles in (`translateY 1rem → 0`) and a tick draws itself (circle, then check) | Static tick |
 | **Button press** | `:active` | `translateY(1px)`, shadow → `--inset-pressed`, `fast` | Same (no motion concern) |
@@ -376,10 +375,14 @@ States: hover → `brightness(1.12)` (fine pointers only) · active → `--inset
 ### 8.7 Milestone label (`Milestone`)
 - Year in `text-label` (`orange-600`), message in `text-body` `ink-950`, connected to its branch by a 1 px `ink-300` leader line. Max width 28ch.
 
-### 8.8 Team ID card (`IdCard` / 3D lanyard card)
-- CR80 card (1 : 1.586), white PVC with a punched slot; header: orange logo mark, DRIMINDESIGN, STUDIO PASS.
-- Portrait window 1.04 : 1 (photos from `public/team/`, cropped by `scripts/prepare-team-images.py`, tones untouched) with an orange number tab; name `text-heading-md` semibold, role muted; footer: since-year, ID, barcode. Back: bio and "If found, say hello."
-- Strap: brand orange, darker woven edges, DRIMIN in Outrun once per repeat.
+### 8.8 Team book (`features/team-book`)
+- Landscape hardcover, pages 1.42 : 1. Cloth cover in warm linen with an orange spine band; "THE / TEAM" in Outrun (TEAM in `orange-500`); a 3 px orange board rim and a thin page block.
+- Pages: warm paper `#F8F4ED` with fine grain (`public/textures/paper-grain.svg`), running heads and folios in Manrope small caps, display titles in Outrun. Spreads: contents, opener, then per person a portrait plate (left) and a chapter (right: "THE <ANGLE>", a few lines in their voice, What I do, sign-off).
+- Motion: the book squares up as the section scrolls in; the cover swings as a stiff board; paper pages turn with a corner fold (crease, printed back, shadow pocket underneath). Phones: the spine runs across the top and pages turn upward. Tunables: `lib/motion/tokens.ts` → `teamBook`.
+
+### 8.13 How we work (`features/how-we-work`)
+- A step rail (Idea, Design, Build, Test: photo, Outrun title, one plain sentence, a progress bar) beside a dotted design-file board; on screens under 1024 px the board sits above the rail and stays in view.
+- Four named cursors (Dhruval orange with ink text, Krupa violet, Tejas green, Vedant blue) do their step in turn; a black caption pill names it. The voiceover toggle is a pill with an orange play disc and a small level meter while it plays.
 
 ### 8.10 Footer (`SiteFooter`)
 - `dark` surface: eyebrow + "Let's make it real." + Book a call + email; Explore and Say hello link columns; the DRIMIN wordmark at full width with the cursor bend (`BendingWord`); copyright and back-to-top on a hairline.
@@ -398,20 +401,17 @@ Speakora and ShreeRam Milks use their generated portrait project photography on 
 
 ---
 
-## 9. 3D art direction (ring section)
+## 9. Paper ribbon (work section)
 
-Modelled on a thin, upright panoramic ring in an endless hazy room (client reference: Motley Crowd), recoloured to the brand. Code: `src/features/project-cylinder/scene/`.
+One long strip of white paper on a white stage, the projects printed along it, bent into a snake-like S-curve. Code: `src/features/project-ribbon/` (raw WebGL2, no 3D library).
 
 | Parameter | Value |
 |---|---|
-| Ring | Thin, open band standing on the floor: no caps, no thickness. 8 panels at 7:5 (4 × 2.86 units), hairline seams; radius follows from the panel count. Turns about Y |
-| Panels | Unlit, true-colour images, excluded from tone mapping and room fog: bright outside, dimmed and warmer inside so the far inner wall reads in shadow from above. The ring uses native 1400 px WebP on high/medium tiers and on canvases wider than 1000 physical pixels; smaller low-tier canvases use 1000 px (7:5, `public/projects/<slug>-v2-<width>.webp`), built from `assets/generated-projects/` by `scripts/prepare-generated-images.py`. Maximum supported anisotropy and a −0.5 mip bias preserve small print on the curve while keeping mipmaps to prevent shimmer. Repeated panels share one GPU texture per project. Canvas DPR: high 1.5–2, medium 1.25–2, low 1–1.5; geometry and reflections remain tiered. At least 8 panels; projects repeat around the ring |
-| Room | A lit studio backdrop (infinity cove) in the hero's exact brand orange, no walls or corners (`palette.ts`): `#FA2E00` at eye level (also the fog colour, so the floor dissolves seamlessly), a warmer key-light hot spot `#FF5B28` behind the ring, falloff toward the top (`#E22900`) and sides (`#D42600`). The section uses `data-surface="orange"`: small overlay text in ink, the project title in white |
-| Floor | Satin reflector: contact-hardening reflection (sharp at the band's foot, blurring with distance), lit orange under the ring (`#F22D00`) falling to `#C92400` near the camera, fog fade |
-| Grounding | No fake shadow decal. Each panel spills its own average colour onto the floor (`light-spill.ts`): zero at the contact line (a natural crease), peaking just outside, decaying with a soft tail that reaches exactly zero inside its patch. The spill is written in display (sRGB) values: the canvas blends additively in display space, where a faint linear tail turns into a visible band |
-| Seam with the hero | Same orange on both sides, so there is no seam to hide. The hot spot and side falloff start just above the horizon so the fogged floor never shows a line against the backdrop |
-| Figures | Three small, jointed profile silhouettes (`figure-rig.ts`, vector shapes; ~⅓ of the band's height) kept to the panel's sides. A pair on the right converse (alternating speaker every 7 s: forearm gestures, lean-in, nods; listener nods, hands in pockets; both breathe and shift weight). A stroller on the left walks a short line with eased starts and stops, pauses to look up at the screen and turns in place. When the ring turns, everyone looks up and one of the pair points. Animated at ~30 fps only while the section is on screen; static under reduced motion. Contact shadow plus a long soft shadow cast away from the ring |
-| Camera | FOV 35°. Landed at eye height 1.15, looking slightly up. Landscape: panel fills ~56 % width, ring shifted left (16 % of width) with the copy column on the right. Portrait: panel centred, nearly full width |
+| Ribbon | Height min(42 % of the stage height, 60 % of its width). Cards 7:5, rounded 3.5 % of their height, 8 px gaps, 2 px paper above and below, drawn in the shader so edges stay crisp. Paper `#FCFBF9`, its back `#F0EEEC` |
+| Curve | Depth amplitude 0.55 ribbon heights, wavelength 3.2 ribbon heights, measured by arc length so the paper never stretches. Camera FOV 30°, raised 20 % of its distance |
+| Light | Key light from the upper left: diffuse plus a tight glint (`pow 90`) and a broad sheen (`pow 12`); grazing angles darken slightly. No drop shadows on the cards; one soft floor shadow under the sheet |
+| Images | One texture-array layer per project: 1000 px wide on medium/high tiers, 700 px on low. Canvas DPR capped at 1.75 / 1.5 / 1.25 |
+| First paint | The server renders the same cards as a flat row on paper (real images, same scroll mapping), so the section shows instantly; the WebGL paper fades in once its images are uploaded |
 
 ## 10. Illustration direction (Roots → Tree)
 

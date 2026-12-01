@@ -100,7 +100,7 @@ export const fallingWords = {
 export const scroll = {
   lerp: 0.085,
   wheelMultiplier: 0.9,
-  /** Soft snap onto the cylinder's landing and each project. */
+  /** Soft snap onto a pinned section's resting points (story tree). */
   snapDurationS: 1.15,
   /** Snap only when scrolling stops within this distance of a snap point. */
   snapThreshold: "28%",
@@ -109,31 +109,34 @@ export const scroll = {
 } as const;
 
 /*
- * Project ring (DESIGN.md §7.5, §9), modelled on a thin, upright panoramic ring in a hazy,
- * endless room. Scroll lengths are in viewport heights. Phases: the camera descends from a
- * high diagonal to eye level while the section scrolls in, holds (dwell), then each further
- * step of scroll turns the ring one project to the left.
+ * Project ribbon (DESIGN.md §7.5, §9): one long strip of white paper with the projects printed
+ * edge to edge, bent into an S-curve like a gliding snake. Scroll alone moves it: scrolling down
+ * slides it from right to left, scrolling up brings it back. Lengths are relative to the stage.
  */
-export const cylinder = {
-  dwellVh: 0.45,
-  perPanelVh: 0.75,
-  tailVh: 0.5,
-  /** Camera elevation above the ring's mid-height, degrees: start (top view) → landed. */
-  startElevationDeg: 46,
-  /** Camera swings in from slightly off-axis for a cinematic arc (degrees of azimuth). */
-  startAzimuthDeg: -16,
-  /** Start distance from the ring centre, in ring radii. */
-  startDistanceRadii: 3.4,
-  /**
-   * Critically damped springs (damping = 2·√stiffness): the camera and ring follow scroll
-   * with weight but never overshoot. Lenis already smooths the input, so these stay quick.
-   */
-  cameraSpring: { stiffness: 110, damping: 21 },
-  ringSpring: { stiffness: 90, damping: 19 },
-  /** Pointer parallax at the landed view: max camera yaw / pitch offsets, degrees. */
-  parallaxYawDeg: 2.2,
-  parallaxPitchDeg: 1.1,
-  parallaxLambda: 3.5,
+export const ribbon = {
+  /** Scroll the pinned section travels after its first screen, in viewport heights. */
+  travelVh: 4.2,
+  /** Ribbon height: a share of the stage height, capped by a share of its width on portrait screens. */
+  heightOfStage: 0.42,
+  heightOfWidth: 0.6,
+  /** Paper margin above and below the cards, and the gap between cards (CSS px). */
+  padPx: 2,
+  gapPx: 8,
+  /** The S-curve: depth amplitude and wavelength, in ribbon heights. */
+  amplitude: 0.55,
+  wavelength: 3.2,
+  /** The curve's phase turns this far (radians) across the whole scroll, so the bends travel too. */
+  phaseTravel: 2.2,
+  /** Share of the visible path the tail still covers when the section leaves. */
+  tailShare: 0.25,
+  /** Hover: the paper bulges toward the viewer under a card (ribbon heights), easing at this rate (1/s). */
+  bulge: 0.14,
+  bulgeRate: 6,
+  /** Camera: vertical field of view and how far above the ribbon it sits (share of its distance). */
+  fovDeg: 30,
+  elevation: 0.2,
+  /** A tap that moves further than this (CSS px) is a scroll, not a tap. */
+  tapSlopPx: 8,
 } as const;
 
 /*
@@ -160,34 +163,20 @@ export const storyTree = {
 } as const;
 
 /*
- * Lanyard ID cards (About & Team). A verlet rope per card: light strap points, a heavy card
- * at the end, solved at a fixed step. Units are card widths (a CR80 card is 1 × 1.586).
+ * Team book (About & Team): a landscape hardcover that squares up while the section scrolls in,
+ * then turns one leaf per stretch of pinned scroll. Each leaf turns in the middle of its stretch
+ * (`turnWindow`), so every spread rests long enough to read; `tailShares` of rest follow the last.
  */
-export const lanyard = {
-  /** Fixed physics step (s) and constraint passes per step. */
-  stepS: 1 / 120,
-  iterations: 14,
-  /** Downward acceleration, card units/s² (a real lanyard of ~4 card lengths swings at ~1.4 s). */
-  gravity: 80,
-  /** Velocity kept per step (air drag): lower settles sooner. */
-  drag: 0.992,
-  /** Strap points per lanyard (excluding the anchor) and mass of each relative to the card. */
-  strapPoints: 14,
-  strapMass: 0.06,
-  /** Bending resistance of the fabric strap (share of a full correction per pass). */
-  strapStiffness: 0.08,
-  /** Twist about the strap: spring to the rest angle (1/s²), damping (1/s), swing → twist coupling. */
-  twistStiffness: 9,
-  twistDamping: 1.6,
-  twistCoupling: 0.6,
-  /** A cursor brushing past a card nudges it by this share of the cursor's speed. */
-  brushImpulse: 0.05,
-  /** Cards drop in one after another, this far apart (s). */
-  dropStaggerS: 0.14,
-  /** Sleep when every point moves less than this per step for `sleepAfterS`. */
-  sleepEpsilon: 0.00004,
-  sleepAfterS: 0.8,
+export const teamBook = {
+  /** Pinned scroll after the section's first screen, in viewport heights. */
+  travelVh: 4.6,
+  turnWindow: [0.25, 0.85],
+  tailShares: 0.4,
+  /** A pointer near the outer corner peels it this far into a turn. */
+  peek: 0.085,
+  peekRate: 7,
 } as const;
+
 
 /*
  * Tissue pull (project open/close, features/tissue-transition). Played in time: the first
@@ -203,22 +192,4 @@ export const tissue = {
   fadeMs: 260,
   /** Sheet subdivisions per side, by device tier. */
   segments: { high: 96, medium: 64, low: 32 },
-} as const;
-
-/*
- * View project (ring section): the link's arrow lifts off, floats over to the front panel
- * along an arc and taps it where the tissue pull pinches (project-cylinder/arrow-flight.ts).
- */
-export const viewArrow = {
-  /** Lift-off: the arrow rises off the line and grows a touch, as if nearer the eye. */
-  liftMs: 220,
-  liftPx: 16,
-  liftScale: 1.35,
-  /** The glide to the panel; the arc rises this share of the distance above the straight line. */
-  flightMs: 720,
-  arc: 0.32,
-  /** The tap: pressed in, then released as the panel starts to peel. */
-  tapMs: 300,
-  /** The link's own arrow fades back in this long after the tap (the pull covers it first). */
-  restoreMs: 1600,
 } as const;

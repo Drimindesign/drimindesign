@@ -20,7 +20,7 @@ interface IntroScriptConfig {
  * self-contained: no closures over module scope, no imports, no syntax that needs helpers.
  *
  * It first marks html[data-js] (on every page): CSS uses it to hold back no-JS fallbacks
- * that scripts are about to replace (the HTML ID cards under the lanyard scene).
+ * that scripts are about to replace (the flat run of team-book pages, for one).
  * Then it decides whether the intro plays (home page, first visit this session, motion allowed,
  * or forced with `?intro`), then writes the frame geometry as CSS variables. Everything
  * after that is CSS on the compositor, so hydration work can't make the intro stutter.

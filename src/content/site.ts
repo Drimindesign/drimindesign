@@ -78,6 +78,14 @@ export const hero = {
   cta: { eyebrow: "Have an idea?", label: "Start a project", href: "/contact" },
 } as const;
 
+/* Section 2: the project ribbon. */
+export const work = {
+  eyebrow: "Selected work",
+  title: "Ideas, made real.",
+  view: "View project",
+  play: "Play game",
+} as const;
+
 export const footer = {
   eyebrow: "Have an idea?",
   title: "Let's make it real.",

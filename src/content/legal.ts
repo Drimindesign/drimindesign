@@ -25,7 +25,7 @@ export interface LegalDocument {
   sections: readonly LegalSection[];
 }
 
-const LAST_UPDATED = "2026-10-26";
+const LAST_UPDATED = "2026-12-24";
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy Policy",
@@ -61,7 +61,7 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "Who else sees it",
       paragraphs: [
-        "Only the studio team working on your inquiry. The site is hosted on Cloudflare, which processes requests on our behalf. If we add a service to store or send your messages (for example an email or database provider), it will process your details only on our instructions.",
+        "Only the people working on your inquiry. The site is hosted on Cloudflare, which processes requests on our behalf. Your message reaches us by email through Google's Gmail, where we keep it. If we add another service to store or send messages, it will process your details only on our instructions.",
         "We may disclose data if the law requires it. We never sell or rent your data.",
       ],
     },
@@ -116,7 +116,7 @@ export const termsOfUse: LegalDocument = {
     {
       heading: "About the site",
       paragraphs: [
-        `This website presents ${site.name}, a brand, web and motion design studio: our work, our story, and ways to get in touch. Nothing on the site is an offer to sell; projects are agreed separately, in writing.`,
+        `This website presents ${site.name}, the portfolio of Dhruval Patel, a UI/UX designer in Pune, and work made with freelance colleagues: the projects, the story behind them, and ways to get in touch. Nothing on the site is an offer to sell; projects are agreed separately, in writing.`,
       ],
     },
     {
@@ -162,7 +162,7 @@ export const termsOfUse: LegalDocument = {
     {
       heading: "Changes, law and contact",
       paragraphs: [
-        "We may update these terms; the date above shows the latest version. These terms are governed by the laws of India, and any dispute will be handled by the courts that have jurisdiction over the studio's place of business.",
+        "We may update these terms; the date above shows the latest version. These terms are governed by the laws of India, and any dispute will be handled by the courts that have jurisdiction over Dhruval Patel's place of business.",
         `Questions about these terms: ${footer.email}.`,
       ],
     },

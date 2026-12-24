@@ -1,33 +1,19 @@
 import "server-only";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import nodemailer from "nodemailer";
+import { z } from "zod";
 
 /*
- * Emails the studio about a new inquiry or booking, through Cloudflare Email Service (the
- * `send_email` binding in wrangler.jsonc; no third party). Cloudflare only delivers to a
- * verified destination, and only from an address on a domain onboarded to Email Service:
- * docs/form-email-setup.md lists the one-time dashboard steps.
+ * Emails every inquiry and booking to the inbox, with Nodemailer through the Gmail account
+ * itself (an app password). Works in the Cloudflare Worker because nodejs_compat provides TCP
+ * sockets. docs/form-email-setup.md explains where the two secrets live.
  */
 
-/** Where submissions arrive (the binding is also locked to this address). */
+/** Where submissions arrive. */
 export const STUDIO_INBOX = "drimindesign@gmail.com";
-/** The sender: any address on the onboarded domain; it doesn't need a mailbox. */
-const SENDER = { email: "forms@drimindesigns.co.in", name: "Drimindesign website" };
+/** Gmail with TLS from the first byte: Workers can't be relied on to upgrade a socket (port 587). */
+const SMTP = { host: "smtp.gmail.com", port: 465, secure: true, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000 } as const;
 
-interface SendEmailBinding {
-  send(message: {
-    to: string;
-    from: { email: string; name: string };
-    replyTo?: { email: string; name?: string };
-    subject: string;
-    text: string;
-  }): Promise<{ messageId: string }>;
-}
-
-declare global {
-  interface CloudflareEnv {
-    STUDIO_EMAIL?: SendEmailBinding;
-  }
-}
+const credentials = z.object({ SMTP_USER: z.email(), SMTP_PASS: z.string().min(1) });
 
 export interface StudioEmail {
   subject: string;
@@ -40,14 +26,24 @@ export interface StudioEmail {
 /** Throws if the email couldn't be sent, so the form can tell the visitor to try again. */
 export async function sendStudioEmail({ subject, lines, replyTo }: StudioEmail): Promise<void> {
   const text = `${lines.map(([label, value]) => `${label}: ${value || "-"}`).join("\n")}\n\nReply to this email to answer ${replyTo.name} directly.\n`;
-  const { env } = await getCloudflareContext({ async: true });
-  if (!env.STUDIO_EMAIL) {
-    // `next dev` without the binding: show the email in the terminal instead of failing the form.
-    if (process.env.NODE_ENV !== "production") {
-      console.warn(`[studio email, not sent in development]\nSubject: ${subject}\n${text}`);
-      return;
-    }
-    throw new Error("STUDIO_EMAIL binding is missing");
+  const parsed = credentials.safeParse(process.env);
+  if (!parsed.success) throw new Error("SMTP_USER or SMTP_PASS is missing");
+  const { SMTP_USER: user, SMTP_PASS: pass } = parsed.data;
+  // One connection per email: a Worker can't share a socket between requests.
+  const transport = nodemailer.createTransport({ ...SMTP, auth: { user, pass } });
+  try {
+    await transport.sendMail({
+      from: { name: "Drimindesign website", address: user },
+      to: STUDIO_INBOX,
+      replyTo: { name: replyTo.name, address: replyTo.email },
+      subject,
+      text,
+    });
+  } catch (error) {
+    // The visitor only sees a friendly message; the reason belongs in the Worker's logs.
+    console.error("Form email failed:", error instanceof Error ? error.message : "unknown error");
+    throw error;
+  } finally {
+    transport.close();
   }
-  await env.STUDIO_EMAIL.send({ to: STUDIO_INBOX, from: SENDER, replyTo, subject, text });
 }

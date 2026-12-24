@@ -1,1 +1,4 @@
 NEXTJS_ENV=development
+# Gmail login for the form emails (docs/form-email-setup.md)
+SMTP_USER=
+SMTP_PASS=

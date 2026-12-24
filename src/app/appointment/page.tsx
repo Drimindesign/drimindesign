@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AppointmentPage } from "@/features/appointment";
 
 export const metadata: Metadata = {
-  title: "Book a Call With a Branding and Web Design Agency",
+  title: "Book a Call With a UI/UX Designer in Pune",
   description:
-    "Book a 30-minute call with Drimindesign to talk through your branding, website or app project. Pick a time that suits you and meet the people who'd design it.",
+    "Book a 30-minute video call with Dhruval Patel, a UI/UX designer in Pune, to talk through your app, website or brand project. Pick a time that suits you.",
   alternates: { canonical: "/appointment" },
 };
 

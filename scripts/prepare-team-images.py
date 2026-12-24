@@ -21,7 +21,7 @@ QUALITY = 84
 
 # slug -> (source file, crop centre x, centre y, crop width), all as fractions of the source.
 PORTRAITS = {
-    "founder": ("founder.png", 0.49, 0.5, 0.92),
+    "dhruval-patel": ("dhruval-patel.jpg", 0.5, 0.5, 1.0),
     "brand-designer": ("team2.jpg", 0.54, 0.42, 0.6),
     "developer": ("team3.jpg", 0.52, 0.38, 0.80),
     "motion-designer": ("team5.jpg", 0.49, 0.29, 0.62),

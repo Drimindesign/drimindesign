@@ -17,14 +17,14 @@ const LEAVES: readonly [React.ReactElement, React.ReactElement][] = [
 const last = team.length - 1;
 
 /*
- * Section 4: the team as a landscape hardcover. Scrolling squares the book up, opens the cover
+ * Section 4: Dhruval and his freelance colleagues as a landscape hardcover. Scrolling squares the book up, opens the cover
  * and turns one page at a time; each spread is one person. The pages are real, server-rendered
  * text and images: without JavaScript or with reduced motion they read as a flat run of pages.
  */
 export function TeamBook(): React.ReactElement {
   return (
     <section
-      id="team"
+      id="about"
       data-surface="light"
       aria-labelledby="team-title"
       className={styles.section}

@@ -376,8 +376,8 @@ States: hover → `brightness(1.12)` (fine pointers only) · active → `--inset
 - Year in `text-label` (`orange-600`), message in `text-body` `ink-950`, connected to its branch by a 1 px `ink-300` leader line. Max width 28ch.
 
 ### 8.8 Team book (`features/team-book`)
-- Landscape hardcover, pages 1.42 : 1. Cloth cover in warm linen with an orange spine band; "THE / TEAM" in Outrun (TEAM in `orange-500`); a 3 px orange board rim and a thin page block.
-- Pages: warm paper `#F8F4ED` with fine grain (`public/textures/paper-grain.svg`), running heads and folios in Manrope small caps, display titles in Outrun. Spreads: contents, opener, then per person a portrait plate (left) and a chapter (right: "THE <ANGLE>", a few lines in their voice, What I do, sign-off).
+- Landscape hardcover, pages 1.42 : 1. Cloth cover in warm linen with an orange spine band; "SIDE / BY SIDE" in Outrun (BY SIDE in `orange-500`); a 3 px orange board rim and a thin page block.
+- Pages: warm paper `#F8F4ED` with fine grain (`public/textures/paper-grain.svg`), running heads and folios in Manrope small caps, display titles in Outrun. Spreads: contents, opener, then per person a portrait plate (left) and a chapter (right: "THE <ANGLE>"; Dhruval's has a few lines in his voice, What I do and a sign-off). His freelance colleagues get their name and designation only; the copy never calls anyone a team, a founder or an employee.
 - Motion: the book squares up as the section scrolls in; the cover swings as a stiff board; paper pages turn with a corner fold (crease, printed back, shadow pocket underneath). Phones: the spine runs across the top and pages turn upward. Tunables: `lib/motion/tokens.ts` → `teamBook`.
 
 ### 8.13 How we work (`features/how-we-work`)
@@ -398,6 +398,10 @@ Form dropdowns share `components/ui/select.tsx`: boxed fields and conversational
 ### 8.12 Responsive case studies and booking
 
 Speakora and ShreeRam Milks use their generated portrait project photography on phones, stacked at the start of the story instead of the desktop app-screen row. The same portrait pair appears only once on each screen size. Other case studies retain their own responsive layouts. Story grids use shrinkable tracks so they cannot expand the page. Mobile case images use generated 800 px sources through responsive `<picture>` selection; larger screens retain full-size sources. Appointment fieldsets and grid tracks also shrink within the viewport, with dates scrolling inside their own strip.
+
+### 8.14 Dhruval's portfolio (`features/portfolio`)
+
+`/dhruval-portfolio` is Dhruval's personal portfolio for people who hire designers, separate from the studio's `/projects`. A case study opens with a banner made from its real screens (a wide and a tall version), then title, facts, problem, research, solution and result. Section titles stick beside the text from 1024 px. Screens keep their own proportions inside a 1 px `ink-200` ring; app screens become a swipeable strip on phones. The only motion is the scroll-driven settle on wide pictures, off with reduced motion. Dashboard captures use sample data, and the page says so. Content lives in `src/content/portfolio/`, pictures are built by `scripts/prepare-portfolio-images.py`.
 
 ---
 

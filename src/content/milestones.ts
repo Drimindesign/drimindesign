@@ -11,7 +11,7 @@ export interface Milestone {
 
 export const storyIntro = {
   title: "One client was just the beginning.",
-  outro: "The studio grows. The care stays personal.",
+  outro: "The work grows. The care stays personal.",
 } as const;
 
 export const milestones: readonly Milestone[] = [
@@ -20,5 +20,5 @@ export const milestones: readonly Milestone[] = [
   { tag: "Websites", text: "Bringing those identities to life, from the first impression to the final checkout." },
   { tag: "3 apps shipped", text: "Taking ideas off the drawing board and into people’s hands." },
   { tag: "2 in progress", text: "New products taking shape. New challenges making us better." },
-  { tag: "Today", text: "A team bringing brand, design and development together—with the same personal care that started it all." },
+  { tag: "Today", text: "Working side by side with freelance colleagues in design, code and testing, with the same personal care that started it all." },
 ];

@@ -670,6 +670,26 @@
     font-weight: 600;
   }
 
+  /* Flat run (no JavaScript, reduced motion): the last page comes last, not before the cover. */
+  .base {
+    order: 1;
+  }
+
+  /* A colleague's page: only the name and the designation, set large. */
+  .colleague {
+    top: 47cqh;
+    font-size: 3.4cqw;
+    line-height: 1.4;
+  }
+
+  .colleague b {
+    display: block;
+  }
+
+  .colleague .dot {
+    display: none;
+  }
+
   .story {
     position: absolute;
     left: 6.5cqw;
@@ -716,7 +736,6 @@
     }
 
     .story,
-    .openerText,
     .cap > span:last-child,
     .coverSub {
       display: none;
@@ -725,6 +744,18 @@
     .who {
       font-size: 3.1cqw;
       top: 45cqh;
+    }
+
+    .openerText {
+      top: 48cqh;
+      width: 82cqw;
+      font-size: max(3.7cqw, 10px);
+      line-height: 1.4;
+    }
+
+    .colleague {
+      top: 47cqh;
+      font-size: 4.6cqw;
     }
 
     .does {

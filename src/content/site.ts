@@ -19,14 +19,14 @@ export const site = {
   /* PLACEHOLDER: replace with the real domain before launch. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
-    "Drimindesign is a branding, website and app design agency in Pune, India: brand identity, logos, packaging, UI/UX and e-commerce websites for businesses.",
+    "Portfolio of Dhruval Patel, a UI/UX designer in Pune, India: apps, websites, dashboards and brand identities, and the thinking behind each of them.",
   /*
-   * SEO (docs/seo-strategy.md): the home page title and the H1's hidden text name what the
-   * studio does, in the words clients search for ("branding agency", "web design").
+   * SEO (docs/seo-strategy.md): the home page title and the H1's hidden text name
+   * Dhruval and what he does. This is a designer's portfolio, not an agency site.
    */
-  homeTitle: "Drimindesign — Branding, Web & App Design Agency in Pune",
-  heading: "Drimindesign, a branding, website and app design agency in Pune",
-  /** What the studio offers, for structured data (schema.org knowsAbout). */
+  homeTitle: "Dhruval Patel — UI/UX Designer in Pune | Drimindesign",
+  heading: "Drimindesign, the portfolio of Dhruval Patel, UI/UX designer in Pune",
+  /** What the work covers, for structured data (schema.org knowsAbout). */
   services: [
     "Brand identity design",
     "Logo design",
@@ -36,7 +36,7 @@ export const site = {
     "UI/UX and app design",
     "Admin dashboard design",
   ],
-  /** Where the studio is based (structured data and local search). */
+  /** Where Dhruval is based (structured data and local search). */
   location: { city: "Pune", region: "Maharashtra", country: "IN" },
   themeColor: "#FA2E00",
 } as const;

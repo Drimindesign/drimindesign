@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { portfolio, portfolioCases } from "@/content/portfolio";
 import { projects } from "@/content/projects";
 import { footer, navItems } from "@/content/site";
 import styles from "./site-map-page.module.css";
@@ -13,6 +14,13 @@ const groups: readonly Group[] = [
   {
     title: "Projects",
     links: projects.map((project) => ({ label: project.title, href: `/projects/${project.slug}`, note: project.category })),
+  },
+  {
+    title: "Dhruval's portfolio",
+    links: [
+      { label: portfolio.name, href: portfolio.path, note: portfolio.role },
+      ...portfolioCases.map((item) => ({ label: item.title, href: `${portfolio.path}/${item.slug}`, note: "Case study" })),
+    ],
   },
   { title: "Legal", links: footer.legal.filter((item) => item.href !== "/sitemap.html") },
 ];

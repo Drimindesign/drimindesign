@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { team, teamBook, type TeamMember } from "@/content/team";
+import { team, teamBook, type Colleague } from "@/content/team";
 import styles from "./team-book.module.css";
 
 /*
@@ -10,8 +10,8 @@ import styles from "./team-book.module.css";
 function RunningHead(): React.ReactElement {
   return (
     <div className={styles.run}>
-      <span>Drimin Design</span>
-      <span>The Team · {teamBook.volume}</span>
+      <span>{teamBook.runningHead}</span>
+      <span>{teamBook.volume}</span>
     </div>
   );
 }
@@ -69,7 +69,7 @@ export function OpenerPage(): React.ReactElement {
   );
 }
 
-export function PlatePage({ member, index }: { member: TeamMember; index: number }): React.ReactElement {
+export function PlatePage({ member, index }: { member: Colleague; index: number }): React.ReactElement {
   return (
     <div className={`${styles.pg} ${styles.platePg}`}>
       <RunningHead />
@@ -87,7 +87,7 @@ export function PlatePage({ member, index }: { member: TeamMember; index: number
   );
 }
 
-export function ChapterPage({ member, index }: { member: TeamMember; index: number }): React.ReactElement {
+export function ChapterPage({ member, index }: { member: Colleague; index: number }): React.ReactElement {
   return (
     <div className={`${styles.pg} ${styles.chapterPg}`}>
       <RunningHead />
@@ -97,17 +97,25 @@ export function ChapterPage({ member, index }: { member: TeamMember; index: numb
       <h3 className={`${styles.disp} ${styles.chapterTitle}`}>
         The <span>{member.angle}</span>
       </h3>
-      <p className={styles.who}>
-        <b>{member.name}</b> · {member.role}
+      <p className={member.chapter ? styles.who : `${styles.who} ${styles.colleague}`}>
+        <b>{member.name}</b>
+        <span className={styles.dot}> · </span>
+        {member.role}
       </p>
-      <p className={styles.story}>{member.story}</p>
-      <div className={styles.does}>
-        <span className={styles.lab}>What I do</span>
-        {member.does.map((item) => (
-          <span key={item}>{item}</span>
-        ))}
-      </div>
-      <span className={`${styles.lab} ${styles.sign}`}>— {member.first}</span>
+      {member.chapter ? (
+        <>
+          <p className={styles.story}>{member.chapter.story}</p>
+          <div className={styles.does}>
+            <span className={styles.lab}>What I do</span>
+            {member.chapter.does.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+          <span className={`${styles.lab} ${styles.sign}`}>— {member.first}</span>
+        </>
+      ) : (
+        <span className={`${styles.lab} ${styles.sign}`}>{teamBook.colleagueLabel}</span>
+      )}
       <span className={`${styles.folio} ${styles.folioR}`}>{5 + index * 2}</span>
     </div>
   );

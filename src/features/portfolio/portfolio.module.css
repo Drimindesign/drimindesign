@@ -1,0 +1,379 @@
+/*
+ * Dhruval's portfolio. Built to be skimmed: big screens, short text, section titles beside
+ * their content on wide screens. Motion is one CSS scroll-driven reveal on the compositor.
+ */
+
+@layer components {
+  /* ---------- Shared ---------- */
+
+  .body {
+    padding: 0 var(--gutter) clamp(4rem, 10svh, 7rem);
+    background: var(--color-white);
+  }
+
+  .body > * {
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 7vw, 7rem);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .link {
+    color: var(--color-ink-900);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  /* A hairline ring keeps white app screens from dissolving into the white page. */
+  .frame {
+    display: block;
+    overflow: hidden;
+    border-radius: clamp(0.5rem, 1vw, 1rem);
+    background: var(--color-ink-100);
+    box-shadow: 0 0 0 1px var(--color-ink-200);
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Portfolio home ---------- */
+
+  .home {
+    padding-top: calc(var(--header-offset) + var(--control-height) + clamp(3rem, 10svh, 7rem));
+  }
+
+  .homeHeader {
+    display: grid;
+    gap: 2rem var(--gutter);
+  }
+
+  .role {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  .groupTitle {
+    margin-top: clamp(5rem, 14svh, 9rem);
+    margin-bottom: clamp(1.5rem, 4svh, 2.5rem);
+  }
+
+  .cases,
+  .uiProjects {
+    display: grid;
+    gap: clamp(3.5rem, 10svh, 7rem);
+  }
+
+  .card {
+    display: grid;
+    gap: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cardText {
+    display: grid;
+    gap: 0.5rem var(--gutter);
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+
+  .card:focus-visible .arrow {
+    transform: translateX(0.25em);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .arrow {
+      transform: translateX(0.25em);
+    }
+  }
+
+  .uiProjects > li {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .uiImages {
+    display: grid;
+    align-items: start;
+    gap: var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .cardText {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: baseline;
+    }
+
+    .uiImages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .homeHeader {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+  }
+
+  /* ---------- Case study: banner, title, facts ---------- */
+
+  .hero {
+    height: min(100svh, 125vw);
+    overflow: clip;
+    background: var(--color-ink-950);
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-aspect-ratio: 1/1) {
+    .hero {
+      height: min(88svh, 56.25vw);
+    }
+  }
+
+  .caseHeader {
+    padding-top: clamp(1.5rem, 5svh, 3rem);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-bottom: clamp(1rem, 3svh, 2rem);
+    color: var(--color-ink-600);
+    font-weight: 600;
+  }
+
+  .summary {
+    max-width: 34ch;
+    margin-top: 1.5rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem var(--gutter);
+    margin-top: clamp(2.5rem, 7svh, 4.5rem);
+  }
+
+  .facts dt {
+    color: var(--color-ink-500);
+    font-size: var(--text-body-sm);
+  }
+
+  .facts dd {
+    margin-top: 0.25rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Case study: sections ---------- */
+
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem var(--gutter);
+    margin-top: clamp(4rem, 12svh, 8rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-ink-200);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6svh, 3.5rem);
+  }
+
+  .prose {
+    display: grid;
+    gap: 1rem;
+    max-width: 62ch;
+    color: var(--color-ink-600);
+    font-size: var(--text-body-lg);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .points {
+    display: grid;
+    gap: 1.75rem var(--gutter);
+  }
+
+  .points dt {
+    font-size: var(--text-body-lg);
+    font-weight: 600;
+  }
+
+  .points dd {
+    max-width: 44ch;
+    margin-top: 0.35rem;
+    color: var(--color-ink-600);
+  }
+
+  .quotes {
+    display: grid;
+    gap: 1.75rem var(--gutter);
+  }
+
+  .questions {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 62ch;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-ink-50);
+    font-weight: 500;
+  }
+
+  .paths {
+    display: grid;
+    gap: 1rem var(--gutter);
+  }
+
+  .paths > div {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-ink-50);
+  }
+
+  .paths ol {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-inline-start: 1.25rem;
+    color: var(--color-ink-600);
+    list-style: decimal;
+  }
+
+  .decisions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3.5rem, 10svh, 6rem);
+  }
+
+  .decision {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .decision > .frame,
+  .decision > .screens {
+    margin-top: 1.25rem;
+  }
+
+  /* App screens: a swipeable strip on phones, one row on wider screens. */
+  .screens {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 60vw;
+    align-items: start;
+    gap: 1rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1px var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .phone {
+    border-radius: 1.5rem;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 48rem) {
+    .points,
+    .quotes,
+    .paths {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .screens {
+      grid-auto-columns: minmax(0, 17.5rem);
+      gap: clamp(1rem, 2vw, 2rem);
+      margin-inline: 0;
+      padding-inline: 1px;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    }
+
+    .section > h2 {
+      position: sticky;
+      top: calc(var(--header-offset) + var(--control-height) + 2rem);
+      align-self: start;
+    }
+  }
+
+  .note {
+    margin-top: 3rem;
+  }
+
+  /* ---------- Case study: end ---------- */
+
+  .next {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: clamp(4rem, 12svh, 8rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-ink-200);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact {
+    margin-top: clamp(5rem, 14svh, 9rem);
+  }
+
+  /* ---------- Motion: a print settling onto the table ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0.01;
+      transform: translateY(2rem);
+    }
+  }
+}

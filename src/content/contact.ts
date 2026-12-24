@@ -14,7 +14,7 @@ export const contactCopy = {
     { label: "Email", value: footer.email, href: `mailto:${footer.email}` },
     { label: "Book a call", value: "30 minutes on video, no slides", href: "/appointment" },
   ],
-  hoursLabel: "Studio hours",
+  hoursLabel: "Working hours",
   hours: "Monday to Friday, 10:00 – 18:00 IST",
   replyLabel: "Reply time",
   reply: "Within one working day",

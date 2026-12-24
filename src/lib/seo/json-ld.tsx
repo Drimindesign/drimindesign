@@ -25,7 +25,6 @@ export function organizationSchema(): JsonLdObject {
     logo: new URL("/icon-512.png", site.url).toString(),
     description: site.description,
     email: footer.email,
-    foundingDate: "2023",
     address: {
       "@type": "PostalAddress",
       addressLocality: site.location.city,
@@ -74,6 +73,23 @@ export function contactPageSchema(page: { path: string; description: string; ema
       url: site.url,
       email: page.email,
       contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: page.email },
+    },
+  };
+}
+
+export function profilePageSchema(page: { path: string; name: string; jobTitle: string; description: string; profiles: readonly string[] }): JsonLdObject {
+  const url = new URL(page.path, site.url).toString();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url,
+    description: page.description,
+    mainEntity: {
+      "@type": "Person",
+      name: page.name,
+      jobTitle: page.jobTitle,
+      url,
+      sameAs: page.profiles,
     },
   };
 }

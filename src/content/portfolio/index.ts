@@ -38,15 +38,6 @@ export const uiProjects: readonly UiProject[] = [
       { key: "breeze-and-grains/room", alt: "Breeze and Grains room page with price, booking buttons, photos and amenities" },
     ],
   },
-  {
-    title: "Tulsi Grocery",
-    body: "The store and its dashboard share one green. Shoppers type a letter and see products with prices straight away; the owner gets wide spacing and few colours.",
-    link: { label: "tulsigrocery.be", href: "https://www.tulsigrocery.be" },
-    images: [
-      { key: "tulsi-grocery/search", alt: "Tulsi store with product suggestions under the search bar" },
-      { key: "tulsi-grocery/dashboard", alt: "Tulsi dashboard with orders, revenue and stock" },
-    ],
-  },
 ];
 
 export function portfolioCaseBySlug(slug: string): PortfolioCase | undefined {

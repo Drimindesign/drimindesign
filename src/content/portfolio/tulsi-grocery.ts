@@ -9,7 +9,7 @@ export const tulsiGrocery: PortfolioCase = {
   hero: { key: "tulsi-grocery/hero", alt: "The Tulsi dashboard beside a phone showing vada pav with a countdown to the order deadline" },
   heroTall: { key: "tulsi-grocery/hero-tall", alt: "A phone showing vada pav with an order countdown, in front of the Tulsi dashboard" },
   facts: [
-    { label: "Role", value: "UX and UI design" },
+    { label: "Role", value: "UX thinking" },
     { label: "Market", value: "Belgium" },
     { label: "Platform", value: "Website and dashboard" },
     { label: "Website", value: "tulsigrocery.be", href: "https://www.tulsigrocery.be" },

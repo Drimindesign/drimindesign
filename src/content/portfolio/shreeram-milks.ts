@@ -9,7 +9,7 @@ export const shreeramMilks: PortfolioCase = {
   hero: { key: "shreeram-milks/hero", alt: "Three ShreeRam Milks app screens: delivery plans, home and order tracking" },
   heroTall: { key: "shreeram-milks/hero-tall", alt: "The ShreeRam Milks home screen with the next delivery and milk bottles in arched frames" },
   facts: [
-    { label: "Role", value: "Design and development" },
+    { label: "Role", value: "UX thinking and development with AI tools" },
     { label: "Time", value: "About a month and a half" },
     { label: "Platform", value: "Android app and web dashboard" },
     { label: "Status", value: "Live on the Play Store" },
@@ -24,6 +24,7 @@ export const shreeramMilks: PortfolioCase = {
           paragraphs: [
             "ShreeRam Milks is a dairy in Gandhinagar, Gujarat. It delivers milk and ghee to homes nearby.",
             "One person runs the business. So the app had to be easy for customers, and the dashboard had to be easy for him.",
+            "I worked through the UX and built it with the help of AI tools. We ran several rounds of testing before launch, and I kept fixing what real use showed us afterwards.",
           ],
         },
         {

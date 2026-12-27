@@ -405,6 +405,12 @@ Speakora and ShreeRam Milks use their generated portrait project photography on 
 
 ---
 
+### 8.15 Weekly feature (`features/weekly-feature`)
+
+One piece of recent work between the ribbon and the story tree, as a silent loop (16:9 from 48rem, 4:5 below). Copy and file folder live in `src/content/weekly-feature.ts`; a new piece gets a new folder in `public/features/`.
+The whole card opens the client's website in a new tab; the pause button sits above that link. The film loads only on screen, pauses off screen, and with reduced motion or data saving waits for the play button.
+The section is opaque, at least `100svh` tall and `z-index: 2`, because the story tree is tucked one screen up beneath it.
+
 ## 9. Paper ribbon (work section)
 
 One long strip of white paper on a white stage, the projects printed along it, bent into a snake-like S-curve. Code: `src/features/project-ribbon/` (raw WebGL2, no 3D library).

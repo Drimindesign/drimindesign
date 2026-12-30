@@ -1,0 +1,87 @@
+/* Components layer: Tailwind utilities on the same element still win. */
+@layer components {
+  .page {
+    min-height: 100svh;
+    padding: calc(var(--header-offset) + var(--control-height) + clamp(2rem, 7svh, 5rem)) var(--gutter) clamp(4rem, 12svh, 8rem);
+    background: var(--surface-bg);
+    color: var(--surface-fg);
+  }
+
+  .inner {
+    display: grid;
+    gap: clamp(2rem, 6svh, 4rem);
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    line-height: 0.9;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .room {
+    display: inline-flex;
+    align-items: center;
+    height: 3.5rem;
+    padding-inline: 1.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-primary);
+    box-shadow: var(--inset-raise);
+    color: var(--color-ink-950);
+    font-weight: 600;
+  }
+
+  .facts,
+  .steps {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .facts {
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--surface-border);
+  }
+
+  .steps {
+    margin-top: 1.5rem;
+  }
+
+  .note {
+    max-width: 65ch;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .room:hover {
+      filter: brightness(1.12);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .facts,
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: end;
+    }
+  }
+}

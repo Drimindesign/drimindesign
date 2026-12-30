@@ -23,24 +23,47 @@ export function FeatureVideo({ media, alt }: FeatureVideoProps): React.ReactElem
   const choice = useRef<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
 
-  const play = useCallback((): void => {
+  /** Whether the film should be running now: it can leave the screen while it is still loading. */
+  const wanted = useRef(false);
+  const loading = useRef(false);
+
+  const play = useCallback(async (): Promise<void> => {
     const video = videoRef.current;
     if (!video) return;
-    if (!video.src) video.src = `${media}/${matchMedia(WIDE).matches ? "wide" : "tall"}.mp4`;
+    wanted.current = true;
+    if (!video.src) {
+      if (loading.current) return;
+      loading.current = true;
+      try {
+        // iPhones only play a film they can ask for in parts, which Cloudflare's static files don't
+        // offer. A film held in memory can be read in parts, so it is fetched whole first.
+        const response = await fetch(`${media}/${matchMedia(WIDE).matches ? "wide" : "tall"}.mp4`);
+        if (!response.ok) return;
+        video.src = URL.createObjectURL(await response.blob());
+      } catch {
+        return; // The picture stays; the button tries again.
+      } finally {
+        loading.current = false;
+      }
+    }
     // Some phones refuse to start a film in power-saving mode: the picture and the button stay.
-    video.play().catch(() => undefined);
+    if (wanted.current) video.play().catch(() => undefined);
   }, [media]);
+
+  const pause = useCallback((): void => {
+    wanted.current = false;
+    videoRef.current?.pause();
+  }, []);
 
   useEffect(() => {
     const frame = frameRef.current;
-    const video = videoRef.current;
-    if (!frame || !video) return;
+    if (!frame) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData === true;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && (choice.current ?? !calm)) play();
-        else video.pause();
+        if (entry.isIntersecting && (choice.current ?? !calm)) void play();
+        else pause();
       },
       { threshold: 0.2 },
     );
@@ -48,14 +71,14 @@ export function FeatureVideo({ media, alt }: FeatureVideoProps): React.ReactElem
     // Also runs when the route is hidden by <Activity>.
     return () => {
       observer.disconnect();
-      video.pause();
+      pause();
     };
-  }, [play]);
+  }, [play, pause]);
 
   function toggle(): void {
     choice.current = !playing;
-    if (playing) videoRef.current?.pause();
-    else play();
+    if (playing) pause();
+    else void play();
   }
 
   return (

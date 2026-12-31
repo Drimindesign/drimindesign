@@ -5,14 +5,18 @@
  */
 export const weeklyFeature = {
   eyebrow: "Weekly feature",
-  title: "A day on the backwaters",
-  body: "A houseboat glides through the canals of Alappuzha, from first light until its lamps are lit. Scroll moves the day along, and the browser draws it all live in 3D.",
+  title: "Walk in before it's built",
+  body: "A living room at dusk, with a glass wall onto the garden and a car in the porch. It's all built in 3D, and you can walk around it yourself in a normal web browser.",
   facts: [
-    { label: "Animation by", value: "Drimin Design" },
-    { label: "Made for", value: "Breeze and Grains, a homestay in Alappuzha" },
+    { label: "3D and animation by", value: "Drimin Design" },
+    { label: "Made for", value: "Ninth & Alder, a concept home studio" },
     { label: "Made with", value: "Blender and three.js" },
   ],
-  link: { label: "See it live", host: "breezeandgrains.com", href: "https://www.breezeandgrains.com" },
-  alt: "A Kerala houseboat with lit lamps on a misty canal between coconut palms at sunrise",
-  media: "/features/breeze-and-grains",
+  link: {
+    label: "Step inside",
+    host: "the Ninth & Alder website",
+    href: "https://ninth-alder-demo.dhruvalpatel273.workers.dev/walkthrough#room",
+  },
+  alt: "A warmly lit living room in the evening, with a sofa, a round table and tall windows onto a garden",
+  media: "/features/ninth-alder",
 } as const;

@@ -19,6 +19,20 @@
     margin-inline: auto;
   }
 
+  .piece {
+    display: grid;
+    gap: var(--space-stack);
+  }
+
+  .inner > h2 {
+    margin-bottom: calc(0.5rem - var(--space-stack));
+  }
+
+  /* Clear air between two pieces, so each reads on its own. */
+  .piece + .piece {
+    margin-top: clamp(3.5rem, 9vw, 8rem);
+  }
+
   .title {
     font-size: clamp(1.75rem, 4.2vw, 3.6rem);
     line-height: 0.9;
